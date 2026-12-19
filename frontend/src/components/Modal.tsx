@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 interface Props {
   title: string;
@@ -16,7 +17,17 @@ export default function Modal({ title, onClose, children }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  return (
+  // Stop the page behind from scrolling while the popup is open
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  // A portal draws the popup directly inside <body>, outside the page layout
+  return createPortal(
     <div className="overlay" onClick={onClose}>
       <div
         className="modal"
@@ -33,6 +44,7 @@ export default function Modal({ title, onClose, children }: Props) {
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
