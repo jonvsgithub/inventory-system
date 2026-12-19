@@ -10,7 +10,9 @@ import { notFound, errorHandler } from "./middleware/errorHandler";
 
 const app = express();
 
-app.use(cors());
+
+const allowedOrigins = process.env.CORS_ORIGIN?.split(",").map((o) => o.trim());
+app.use(cors({ origin: allowedOrigins ?? true }));
 app.use(express.json());
 
 app.get("/api/health", async (_req, res) => {

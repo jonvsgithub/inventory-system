@@ -6,9 +6,12 @@ import { Pool } from "pg";
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const config = process.env.DATABASE_URL
-  ? { connectionString: process.env.DATABASE_URL } // used later by the hosted database
+  ? {
+      connectionString: process.env.DATABASE_URL, // hosted database
+      ssl: { rejectUnauthorized: false }, // hosted databases require an encrypted connection
+    }
   : {
-      host: process.env.DB_HOST,
+      host: process.env.DB_HOST, // local database
       port: Number(process.env.DB_PORT),
       database: process.env.DB_NAME,
       user: process.env.DB_USER,
