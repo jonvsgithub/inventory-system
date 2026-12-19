@@ -58,7 +58,7 @@ td { padding: 12px 8px; border-bottom: 1px solid #f3f4f6; }
 .pill.out_of_stock { background: #fee2e2; color: #b91c1c; }
 
 /* Popups */
-.overlay {
+.app-overlay {
   position: fixed;
   top: 0;
   right: 0;
@@ -72,12 +72,13 @@ td { padding: 12px 8px; border-bottom: 1px solid #f3f4f6; }
   z-index: 1000;
   overflow-y: auto;
 }
-.modal {
+.app-modal {
   background: #fff;
   border-radius: 14px;
   width: 100%;
   max-width: 500px;
-  margin: auto; /* centers the box both ways, and still lets tall popups scroll */
+  height: auto;
+  margin: auto;
   padding: 20px;
   flex-shrink: 0;
 }

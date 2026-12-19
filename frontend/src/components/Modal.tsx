@@ -28,14 +28,14 @@ export default function Modal({ title, onClose, children }: Props) {
 
   // A portal draws the popup directly inside <body>, outside the page layout
   return createPortal(
-    <div className="overlay" onClick={onClose}>
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        onClick={(e) => e.stopPropagation()} // clicking inside must not close it
-      >
+   <div className="app-overlay" onClick={onClose}>
+  <div
+    className="app-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label={title}
+    onClick={(e) => e.stopPropagation()}
+  >
         <div className="modal-head">
           <h2>{title}</h2>
           <button className="icon-btn" onClick={onClose} aria-label="Close">
